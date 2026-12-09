@@ -12,8 +12,11 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class WebServiceConfig {
 
-	@Autowired
-	private Bus bus;
+	private final Bus bus;
+
+	public WebServiceConfig(Bus bus) {
+		this.bus = bus;
+	}
 
 	@Bean
 	public Endpoint endpoint() {
