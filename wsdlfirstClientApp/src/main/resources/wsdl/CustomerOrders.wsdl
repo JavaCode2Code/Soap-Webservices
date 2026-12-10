@@ -1,0 +1,129 @@
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:tns="http://ws.wsdlfirstapp.soap.scjp.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  targetNamespace="http://ws.wsdlfirstapp.soap.scjp.com/"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://schemas.xmlsoap.org/soap/http ">
+	<wsdl:types>
+		<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://ws.wsdlfirstapp.soap.scjp.com/"
+		           targetNamespace="http://ws.wsdlfirstapp.soap.scjp.com/" version="1.0">
+			<xs:element name="createOrdersRequest" type="tns:createOrdersRequest"/>
+			<xs:element name="createOrdersResponse" type="tns:createOrdersResponse"/>
+			<xs:element name="deleteOrdersRequest" type="tns:deleteOrdersRequest"/>
+			<xs:element name="deleteOrdersResponse" type="tns:deleteOrdersResponse"/>
+			<xs:element name="getOrderRequest" type="tns:getOrderRequest"/>
+			<xs:element name="getOrderResponse" type="tns:getOrderResponse"/>
+			<xs:complexType name="deleteOrdersRequest">
+				<xs:sequence>
+					<xs:element name="customerId" type="xs:integer"/>
+					<xs:element name="orderId" type="xs:integer"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="deleteOrdersResponse">
+				<xs:sequence>
+					<xs:element name="result" type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="createOrdersRequest">
+				<xs:sequence>
+					<xs:element name="customerId" type="xs:integer"/>
+					<xs:element name="order" type="tns:order"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="order">
+				<xs:sequence>
+					<xs:element name="id" type="xs:integer"/>
+					<xs:element maxOccurs="unbounded" name="product" type="tns:product"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="product">
+				<xs:sequence>
+					<xs:element name="id" type="xs:string"/>
+					<xs:element name="description" type="xs:string"/>
+					<xs:element name="quantity" type="xs:integer"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="createOrdersResponse">
+				<xs:sequence>
+					<xs:element name="result" type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="getOrderRequest">
+				<xs:sequence>
+					<xs:element name="customerId" type="xs:integer"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="getOrderResponse">
+				<xs:sequence>
+					<xs:element maxOccurs="unbounded" minOccurs="0" name="order" nillable="true" type="tns:order"/>
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="deleteOrdersResponse">
+		<wsdl:part element="tns:deleteOrdersResponse" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createOrders">
+		<wsdl:part element="tns:createOrdersRequest" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createOrdersResponse">
+		<wsdl:part element="tns:createOrdersResponse" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrdersResponse">
+		<wsdl:part element="tns:getOrderResponse" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteOrders">
+		<wsdl:part element="tns:deleteOrdersRequest" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrders">
+		<wsdl:part element="tns:getOrderRequest" name="parameters"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="CustomerOrdersPortType">
+		<wsdl:operation name="deleteOrders">
+			<wsdl:input message="tns:deleteOrders" name="deleteOrders"></wsdl:input>
+			<wsdl:output message="tns:deleteOrdersResponse" name="deleteOrdersResponse"></wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="createOrders">
+			<wsdl:input message="tns:createOrders" name="createOrders"></wsdl:input>
+			<wsdl:output message="tns:createOrdersResponse" name="createOrdersResponse"></wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="getOrders">
+			<wsdl:input message="tns:getOrders" name="getOrders"></wsdl:input>
+			<wsdl:output message="tns:getOrdersResponse" name="getOrdersResponse"></wsdl:output>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="CustomerOrdersWsImplServiceSoapBinding" type="tns:CustomerOrdersPortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="deleteOrders">
+			<soap:operation soapAction="http://ws.wsdlfirstapp.soap.scjp.com/deleteOrders" style="document"/>
+			<wsdl:input name="deleteOrders">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="deleteOrdersResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="createOrders">
+			<soap:operation soapAction="http://ws.wsdlfirstapp.soap.scjp.com/createOrders" style="document"/>
+			<wsdl:input name="createOrders">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="createOrdersResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="getOrders">
+			<soap:operation soapAction="http://ws.wsdlfirstapp.soap.scjp.com/getOrders" style="document"/>
+			<wsdl:input name="getOrders">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="getOrdersResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="CustomerOrdersWsImplService">
+		<wsdl:port binding="tns:CustomerOrdersWsImplServiceSoapBinding" name="CustomerOrdersWsImplPort">
+			<soap:address location="http://localhost:8080/javafirstws/customerOrdersService"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>
