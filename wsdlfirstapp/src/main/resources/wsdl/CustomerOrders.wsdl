@@ -42,10 +42,23 @@
 					<xsd:element name="result" type="xsd:boolean"/>
 				</xsd:sequence>
 			</xsd:complexType>
+			<xsd:complexType name="deleteOrdersRequest">
+				<xsd:sequence>
+					<xsd:element name="customerId" type="xsd:integer"/>
+					<xsd:element name="orderId" type="xsd:integer"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:complexType name="deleteOrdersResponse">
+				<xsd:sequence>
+					<xsd:element name="result" type="xsd:boolean"/>
+				</xsd:sequence>
+			</xsd:complexType>
 			<xsd:element name="getOrderRequest" type="tns:getOrderRequest"/>
 			<xsd:element name="getOrderResponse" type="tns:getOrderResponse"/>
 			<xsd:element name="createOrdersRequest" type="tns:createOrdersRequest"/>
 			<xsd:element name="createOrdersResponse" type="tns:createOrdersResponse"/>
+			<xsd:element name="deleteOrdersRequest" type="tns:deleteOrdersRequest"/>
+			<xsd:element name="deleteOrdersResponse" type="tns:deleteOrdersResponse"/>
 		</xsd:schema>
     </wsdl:types>
     <wsdl:message name="getOrderRequest">
@@ -62,6 +75,12 @@
 		<wsdl:part element="tns:createOrdersResponse"
 		           name="parameters"/>
 	</wsdl:message>
+	<wsdl:message name="deleteOrdersRequest">
+		<wsdl:part element="tns:deleteOrdersRequest" name="parameters"/>
+	</wsdl:message>
+	<wsdl:message name="deleteOrdersResponse">
+		<wsdl:part element="tns:deleteOrdersResponse" name="parameters"/>
+	</wsdl:message>
     <wsdl:portType name="CustomerOrdersPortType">
         <wsdl:operation name="getOrders">
             <wsdl:input message="tns:getOrderRequest" name="getOrderRequest"/>
@@ -70,6 +89,10 @@
 		<wsdl:operation name="createOrders">
 			<wsdl:input message="tns:createOrdersRequest" name="createOrdersRequest"/>
 			<wsdl:output message="tns:createOrdersResponse" name="createOrdersResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="deleteOrders">
+			<wsdl:input message="tns:deleteOrdersRequest" name="deleteOrdersRequest"/>
+			<wsdl:output message="tns:deleteOrdersResponse" name="deleteOrdersResponse"/>
 		</wsdl:operation>
     </wsdl:portType>
     <wsdl:binding name="CustomerOrdersServiceSoapBinding"
@@ -93,6 +116,15 @@
 				<soap:body use="literal"/>
 			</wsdl:input>
 			<wsdl:output name="createOrdersResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="deleteOrders">
+			<soap:operation soapAction="http://ws.wsdlfirstapp.soap.scjp.com/deleteOrders"/>
+			<wsdl:input name="deleteOrdersRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="deleteOrdersResponse">
 				<soap:body use="literal"/>
 			</wsdl:output>
 		</wsdl:operation>

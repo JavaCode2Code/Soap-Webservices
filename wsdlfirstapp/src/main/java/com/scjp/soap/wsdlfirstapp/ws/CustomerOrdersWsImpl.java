@@ -55,4 +55,22 @@ public class CustomerOrdersWsImpl implements CustomerOrdersPortType {
         response.setResult(true);
         return response;
     }
+
+    @Override
+    public DeleteOrdersResponse deleteOrders(DeleteOrdersRequest request) {
+        Objects.requireNonNull(request, "request must not be null");
+        BigInteger customerId = Objects.requireNonNull(request.getCustomerId(), "customerId must not be null");
+        BigInteger orderId = Objects.requireNonNull(request.getOrderId(), "orderId must not be null");
+
+        DeleteOrdersResponse response = new DeleteOrdersResponse();
+        List<Order> orders = customerOrders.get(customerId);
+        if (orders == null) {
+            response.setResult(false);
+            return response;
+        }
+
+        boolean removed = orders.removeIf(order -> order.getId() != null && order.getId().equals(orderId));
+        response.setResult(removed);
+        return response;
+    }
 }
