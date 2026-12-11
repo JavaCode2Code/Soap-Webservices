@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.scjp.soap'
+version = '0.0.1-SNAPSHOT'
+description = 'product-curd-app'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.apache.cxf:cxf-spring-boot-starter-jaxws:4.2.4'
+   // implementation 'org.apache.cxf:cxf-rt-ws-security:4.2.4'
+   // implementation 'org.apache.cxf:cxf-rt-transports-http-jetty:4.2.4'
+
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
