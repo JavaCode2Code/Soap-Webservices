@@ -25,7 +25,7 @@ class WsdlBottomUPApplicationTests {
     }
 
     @Test
-    void processPaymentReturnsSuccessForValidRequest() throws PaymentProcessorException {
+    void processPaymentReturnsSuccessForValidRequest() throws Exception {
         PaymentProcessorRequest request = validRequest();
 
         PaymentProcessorResponse response = paymentProcessor.processPayment(request);
