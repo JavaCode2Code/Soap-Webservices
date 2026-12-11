@@ -32,7 +32,7 @@ wsdl2java {
     wsdlDir = layout.projectDirectory.dir('src/main/resources/wsdl')
     includes = ['CustomerOrders.wsdl']
     cxfVersion = '4.2.4'
-    packageName = 'com.scjp.soap.wsdlfirstapp.generated'
+    packageName = 'com.scjp.soap.generated'
 }
 
 tasks.named('test') {
