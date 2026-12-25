@@ -28,24 +28,25 @@
 
 			</bean>
 		</jaxws:inInterceptors>
-		<!--	<jaxws:outInterceptors>
+			<jaxws:outInterceptors>
                 <bean class="org.apache.cxf.ws.security.wss4j.WSS4JOutInterceptor">
                     <constructor-arg>
                         <map>
-                            <entry key="action" value="Timestamp Signature Encrypt" />
+                            <entry key="action" value="Encrypt" />
                             <entry key="passwordCallbackRef" value-ref="myPasswordCallback" />
                             <entry key="encryptionPropFile" value="etc/serviceKeystore.properties" />
                             <entry key="encryptionUser" value="myclientkey" />
-                            <entry key="encryptionParts"
+                        <!--    <entry key="encryptionParts"
                                 value="{Element}{http://www.w3.org/2000/09/xmldsig#}Signature;{Content}{http://schemas.xmlsoap.org/soap/envelope/}Body" />
                             <entry key="signaturePropFile" value="etc/serviceKeystore.properties" />
                             <entry key="signatureUser" value="myservicekey" />
                             <entry key="signatureParts"
                                 value="{Element}{http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd}Timestamp;{Element}{http://schemas.xmlsoap.org/soap/envelope/}Body" />
-                        </map>
+                        -->
+						</map>
                     </constructor-arg>
                 </bean>
-            </jaxws:outInterceptors> -->
+            </jaxws:outInterceptors>
 	</jaxws:server>
 
 	<bean id="myPasswordCallback" class="com.scjp.ws.handler.PasswordCallbackHandler" />
