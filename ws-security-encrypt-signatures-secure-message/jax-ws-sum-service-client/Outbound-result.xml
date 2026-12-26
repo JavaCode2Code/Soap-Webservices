@@ -1,0 +1,74 @@
+<!--Payload:-->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Header>
+        <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                       xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+                       soap:mustUnderstand="1">
+            <xenc:EncryptedKey xmlns:xenc="http://www.w3.org/2001/04/xmlenc#"
+                               Id="EK-929e8e72-184b-4067-9094-043e3c6b69c1">
+                <xenc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p"/>
+                <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                    <wsse:SecurityTokenReference>
+                        <ds:X509Data>
+                            <ds:X509IssuerSerial>
+                                <ds:X509IssuerName>CN=Sateesh</ds:X509IssuerName>
+                                <ds:X509SerialNumber>9603220659044108524</ds:X509SerialNumber>
+                            </ds:X509IssuerSerial>
+                        </ds:X509Data>
+                    </wsse:SecurityTokenReference>
+                </ds:KeyInfo>
+                <xenc:CipherData>
+                    <xenc:CipherValue>
+                        LsbQTpsUe3xRZC6dkyq+99kUv2CJq6qkPtZl4CrNg25GyygHthXSeoiGXov9DjdfhpxiLn/gfA2gxsDaTJQz1by0sM0QVhYAit4VjPVhykHEekRHxNvJf1gFoQjiROu3fSsbUo3DRO8kPor02k6QF48CALYzdO+SiRxkQVQHEP52Xo0eK2QoysJSneGx2j0NlX5eeeeNrMWg3Wl8uvWGuCTmDx0S+Gfmzt3NeE2SqfpUUvu9g19FZ/EaymxaNqbYbLCMcDcctqfU6VF4lwHswZoWIGoHZREaeM/Bzgk7kCAN7aQtIG+hDD+ZY77zR1eQ36Xp+5CBW9NoMJSTaQH3gBCTm5Q+mrkWxWL0NepOfil6bvnvVkKZIms2y12wNWQ1Gvjp/o0gKBKCQp5lJt+n4JcYoawoMNfx73/peEA7pIOoA4gMX+NXmVZ+sRjMlsv+12JSx07rz96Z+T0HPzjWujPV1nWwtAIUKXT3IZKcGqnQyDIbFEWUCzpcS78HjcY9
+                    </xenc:CipherValue>
+                </xenc:CipherData>
+                <xenc:ReferenceList>
+                    <xenc:DataReference URI="#ED-37e4c6b0-1491-428d-a212-30e83f61e828"/>
+                    <xenc:DataReference URI="#ED-6bb64fc0-72c2-4323-b866-01a076a0e612"/>
+                </xenc:ReferenceList>
+            </xenc:EncryptedKey>
+            <xenc:EncryptedData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#"
+                                Id="ED-37e4c6b0-1491-428d-a212-30e83f61e828"
+                                Type="http://www.w3.org/2001/04/xmlenc#Element">
+                <xenc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/>
+                <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                    <wsse:SecurityTokenReference
+                            xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                            xmlns:wsse11="http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd"
+                            wsse11:TokenType="http://docs.oasis-open.org/wss/oasis-wss-soap-message-security-1.1#EncryptedKey">
+                        <wsse:Reference URI="#EK-929e8e72-184b-4067-9094-043e3c6b69c1"/>
+                    </wsse:SecurityTokenReference>
+                </ds:KeyInfo>
+                <xenc:CipherData>
+                    <xenc:CipherValue>
+                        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
+                    </xenc:CipherValue>
+                </xenc:CipherData>
+            </xenc:EncryptedData>
+            <wsu:Timestamp wsu:Id="TS-d5205465-1fe4-4f7d-8f3f-017f028b4f09">
+                <wsu:Created>2026-12-26T04:43:19.509Z</wsu:Created>
+                <wsu:Expires>2026-12-26T04:48:19.509Z</wsu:Expires>
+            </wsu:Timestamp>
+        </wsse:Security>
+    </soap:Header>
+    <soap:Body xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+               wsu:Id="id-e5f204ce-5c5d-451c-a3f2-f9cb7c2b8487">
+        <xenc:EncryptedData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Id="ED-6bb64fc0-72c2-4323-b866-01a076a0e612"
+                            Type="http://www.w3.org/2001/04/xmlenc#Content">
+            <xenc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/>
+            <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                <wsse:SecurityTokenReference
+                        xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                        xmlns:wsse11="http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd"
+                        wsse11:TokenType="http://docs.oasis-open.org/wss/oasis-wss-soap-message-security-1.1#EncryptedKey">
+                    <wsse:Reference URI="#EK-929e8e72-184b-4067-9094-043e3c6b69c1"/>
+                </wsse:SecurityTokenReference>
+            </ds:KeyInfo>
+            <xenc:CipherData>
+                <xenc:CipherValue>
+                    gg8HykNULqQ6bXHAZ9Tx05mXM4Zgbdlxn3wjokrFwDxPZKeB17d3XN9+SE1JHN/Q5NxGf5Ax0r9E5EAqfmFXse34u2So8k/3QmfSVbuWsHQ6DCj5jhYScgaBWRMB1baSfNfT8/N3/qNl7cZkTZXlXCtX0zfOAa3EjoXdvbazNG79a4KDltA1mr8/pndiJQ/vhXDnJgBvG9+hBbuZ3OZrlg==
+                </xenc:CipherValue>
+            </xenc:CipherData>
+        </xenc:EncryptedData>
+    </soap:Body>
+</soap:Envelope>
