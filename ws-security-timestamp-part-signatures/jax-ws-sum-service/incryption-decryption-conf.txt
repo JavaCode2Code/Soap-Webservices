@@ -1,7 +1,32 @@
 Java bin dir/
-
-keytool -genkeypair -alias mykey -keyalg RSA -keysize 2048 -keystore mykeystore.jks -storetype JKS -storepass mystorepass -keypass mykeypass -validity 100 -dname "CN=Sateesh Meena, OU=ws, O=scjp Inc, C=IN"
+//temp folder
+keytool -genkeypair -alias mykey -keyalg RSA -keysize 2024 -keystore mykeystore.jks -storetype JKS -storepass mystorepass -keypass mykeypass -validity 100 -dname "CN=Sateesh Meena, ou=ws, o=Sateesh Inc, C=US"
 
 certificate
 
 keytool -export -rfc -keystore mykeystore.jks -storepass mystorepass -alias mykey -file MyCert.cer
+
+Generate the key=>
+
+
+/certs folder
+Service-keys=>
+
+keytool -genkey -keyalg RSA -sigalg SHA1withRSA -validity 600 -alias myservicekey -keypass skpass -storepass sspass -keystore serviceKeystore.jks -dname "cn=Sateesh"
+
+Client-key=>
+
+keytool -genkey -keyalg RSA -sigalg SHA1withRSA -validity 600 -alias myclientkey  -keypass ckpass -storepass cspass -keystore clientKeystore.jks -dname "cn=Sateesh"
+
+
+export=>
+
+keytool -export -rfc -keystore clientKeystore.jks -storepass cspass -alias myclientkey -file MyClient.cer
+
+keytool -export -rfc -keystore serviceKeystore.jks -storepass sspass -alias myservicekey -file MyService.cer
+
+Import=>
+
+keytool -import -trustcacerts -keystore serviceKeystore.jks -storepass sspass -alias myclientkey -file MyClient.cer -noprompt
+
+keytool -import -trustcacerts -keystore clientKeystore.jks -storepass cspass -alias myservicekey -file MyService.cer -noprompt
