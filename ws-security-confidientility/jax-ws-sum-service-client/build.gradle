@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.github.bjornvester.wsdl2java' version '2.0.4'
+}
+group = 'com.scjp.client'
+version = '0.0.1-SNAPSHOT'
+description = 'jax-ws-sum-service-client'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    maven {
+        url = uri('https://build.shibboleth.net/maven/releases/')
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.apache.cxf:cxf-spring-boot-starter-jaxws:4.2.0'
+    implementation 'org.apache.cxf:cxf-rt-ws-security:4.2.0'
+    implementation 'org.apache.cxf:cxf-rt-transports-http:4.2.0'
+    implementation 'org.apache.cxf:cxf-rt-frontend-jaxws:4.2.0'
+    implementation 'commons-httpclient:commons-httpclient:3.1'
+    implementation 'commons-codec:commons-codec:1.23.0'
+    //implementation 'org.apache.wss4j:wss4j-ws-security-common:4.0.2'
+   // implementation 'org.opensaml:opensaml-saml-impl:4.0.1'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+}
+
+wsdl2java {
+    wsdlDir = layout.projectDirectory.dir('src/main/resources/wsdl')
+    includes = ['sumServices.wsdl']
+    cxfVersion = '4.2.4'
+   packageName = 'com.scjp.soap.FirstPoint.generated'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
