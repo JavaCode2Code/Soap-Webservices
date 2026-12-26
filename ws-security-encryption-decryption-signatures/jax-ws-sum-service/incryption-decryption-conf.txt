@@ -1,0 +1,7 @@
+Java bin dir/
+
+keytool -genkeypair -alias mykey -keyalg RSA -keysize 2048 -keystore mykeystore.jks -storetype JKS -storepass mystorepass -keypass mykeypass -validity 100 -dname "CN=Sateesh Meena, OU=ws, O=scjp Inc, C=IN"
+
+certificate
+
+keytool -export -rfc -keystore mykeystore.jks -storepass mystorepass -alias mykey -file MyCert.cer

@@ -1,0 +1,88 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Header>
+        <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                       xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+                       soap:mustUnderstand="1">
+            <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="SIG-c8caf595-38ce-4501-8b14-35a5e7c101fd">
+                <ds:SignedInfo>
+                    <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#">
+                        <ec:InclusiveNamespaces xmlns:ec="http://www.w3.org/2001/10/xml-exc-c14n#" PrefixList="soap"/>
+                    </ds:CanonicalizationMethod>
+                    <ds:SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+                    <ds:Reference URI="#id-0e6d375a-b02c-44ce-8bed-d9d5fe17ac9d">
+                        <ds:Transforms>
+                            <ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+                        </ds:Transforms>
+                        <ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                        <ds:DigestValue>HATsb0yNqfKSx8zZtv7vHyVRIAY=</ds:DigestValue>
+                    </ds:Reference>
+                </ds:SignedInfo>
+                <ds:SignatureValue>
+                    RJNBqGfpSS8HkrPn26Jq2X09N8hkJqxUpXLhXipXGMl0Z9GAaOanpRIm3TJhFlRVHwxBQpBJDb0uoYIWc0AKWzfCZ5eRgk4PDiE9AWLbMm1tun2/Q9DZaY8gl2Q0XJJoZhjIIxaBQ+dnI3RcEcge82yown1+AjQ9qblQkjd2d+KoioGvmvdqGejhs2aLqa2VKKQGGuNF7nSv7/AW6Jm1aYGDSh6e2wD1f/b0fIWxy33pKs+ExD1ZzZJ+BLojbAF/d008VPxmMeJeFKa3/alU9NgCg97b/oeqVupAsSHEcc08jcSJ/h4u6QkfvafaJs48rambt6hDQuiL4xLhvwyRFRJ7FWvE1mrfauQl94EZl/0/NRV32Wf6FFY/EybEcLB4u4+NRD6vF772T/E+4kIeAYyR2C0OaXxERDIuXTkiT0uA2gf6OYluGU2jYeA/FjGpcDKybVUEHKYp6FMVMjdYDSTBAPhXb4Et4I5SjUrRbjJYjzHImnaopKFt/rR3vmzs
+                </ds:SignatureValue>
+                <ds:KeyInfo Id="KI-3ba28b93-7bbe-4bc8-9e48-c510d115bc26">
+                    <wsse:SecurityTokenReference
+                            xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                            xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+                            wsu:Id="STR-63a00309-a050-4017-a777-ce8a81648172">
+                        <ds:X509Data>
+                            <ds:X509IssuerSerial>
+                                <ds:X509IssuerName>CN=Sateesh</ds:X509IssuerName>
+                                <ds:X509SerialNumber>9603220659044108524</ds:X509SerialNumber>
+                            </ds:X509IssuerSerial>
+                        </ds:X509Data>
+                    </wsse:SecurityTokenReference>
+                </ds:KeyInfo>
+            </ds:Signature>
+            <xenc:EncryptedKey xmlns:xenc="http://www.w3.org/2001/04/xmlenc#"
+                               Id="EK-00b15ceb-80d9-4361-ba67-aef51f60bfd7">
+                <xenc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p"/>
+                <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                    <wsse:SecurityTokenReference>
+                        <ds:X509Data>
+                            <ds:X509IssuerSerial>
+                                <ds:X509IssuerName>CN=Sateesh</ds:X509IssuerName>
+                                <ds:X509SerialNumber>18079076648413130827</ds:X509SerialNumber>
+                            </ds:X509IssuerSerial>
+                        </ds:X509Data>
+                    </wsse:SecurityTokenReference>
+                </ds:KeyInfo>
+                <xenc:CipherData>
+                    <xenc:CipherValue>
+                        eclif5NpeMmt85DRczmNBM1kSbtyL2t8lsph4OzG2VLQrUyn4rzD0DqLU9Ok/Fx8uvVOWPwupT1BPzJ9veYNdIOK/kCsvxxhiSkYHEh/Ge74xsOhlI+qKRIApjR4VXx3wIttPmGkLWEyt3mC0Op7L7bd1LoBKA4ETodtMb8nxkgU+WOOd4BdqDMV+aaMKlwVRynW3txd1W0zX+ONOpzN77BkD9L6KOsjb6UW2Z4dxFW6LOA2kYu50oaP51sY8NkuKDPdyEJxbd5fopbLHkzvfvRtRQUY0SAQ3hInsOQJmMwsfOLmYb6rKZ6BWkrP99KhufK4fNZ2k8lDoJMNWj1AuKbHQgqQ5Clc4mTsW7t3H+qecl7jJ3Q8m/pWJG3c8OW5oCUUyl+4PYQxuaE88IFmyelQ9gSs6LfG8IaqQtfPARq04zOzzoNzUa2C0C9LqcTZbT4WC4bZKC1fuFhB400j0AOwXYJPoqI0nUjnistWcaRkWBAWrSQIi6Shs29NhJOv
+                    </xenc:CipherValue>
+                </xenc:CipherData>
+                <xenc:ReferenceList>
+                    <xenc:DataReference URI="#ED-07537e88-db35-4d5d-abb5-dbbbd56c1075"/>
+                </xenc:ReferenceList>
+            </xenc:EncryptedKey>
+            <wsse:UsernameToken wsu:Id="UsernameToken-5d255392-84fd-4bde-84e4-05c2d40cd3b2">
+                <wsse:Username>sumuser</wsse:Username>
+                <wsse:Password
+                        Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">
+                    sumpass
+                </wsse:Password>
+            </wsse:UsernameToken>
+        </wsse:Security>
+    </soap:Header>
+    <soap:Body xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+               wsu:Id="id-0e6d375a-b02c-44ce-8bed-d9d5fe17ac9d">
+        <xenc:EncryptedData xmlns:xenc="http://www.w3.org/2001/04/xmlenc#" Id="ED-07537e88-db35-4d5d-abb5-dbbbd56c1075"
+                            Type="http://www.w3.org/2001/04/xmlenc#Content">
+            <xenc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/>
+            <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                <wsse:SecurityTokenReference
+                        xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                        xmlns:wsse11="http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd"
+                        wsse11:TokenType="http://docs.oasis-open.org/wss/oasis-wss-soap-message-security-1.1#EncryptedKey">
+                    <wsse:Reference URI="#EK-00b15ceb-80d9-4361-ba67-aef51f60bfd7"/>
+                </wsse:SecurityTokenReference>
+            </ds:KeyInfo>
+            <xenc:CipherData>
+                <xenc:CipherValue>
+                    x/3UYdm4lJuxMm8DT42ZTackvtcF6d1L5cIqMqHqjaJTiGPzOxJaCsa8w60ihdGOeCmKodz6/1wxz0G395ZEDVIXkbxRNqlkgXv63JAvu0EOwcyctWwYShvJGPYqh+eOxY+kuVUXMb3E08RyJdin5/XSPAipKOUV8QUPCCQOSuC+ZRJakM4X7z0BgeuR2HUB
+                </xenc:CipherValue>
+            </xenc:CipherData>
+        </xenc:EncryptedData>
+    </soap:Body>
+</soap:Envelope>
